@@ -3,8 +3,8 @@ import "dotenv/config";
 
 export const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
-  port: 587,
-  secure: false, // Uses STARTTLS encryption on port 587
+  port: 2587,
+  secure: false, // Uses STARTTLS encryption on port 2587
   auth: {
     user: process.env.GMAIL_USER,
     pass: process.env.GMAIL_APP_PASSWORD,
