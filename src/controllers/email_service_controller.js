@@ -42,9 +42,11 @@ const forgotPassword = async (req, res, next) => {
     const user = await User.findOne({ email }).select('_id');
 
     if (user) {
+      let tokenHash;
+
       try {
         const token = crypto.randomBytes(32).toString('hex');
-        const tokenHash = hashResetToken(token);
+        tokenHash = hashResetToken(token);
         const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MS);
         const resetUrl = getResetUrl(token);
 
@@ -70,10 +72,12 @@ const forgotPassword = async (req, res, next) => {
             '<p>If you did not request a password reset, you can ignore this email.</p>'
         });
       } catch (error) {
-        await PasswordResetToken.deleteOne({
-          user: user._id,
-          tokenHash
-        });
+        if (tokenHash) {
+          await PasswordResetToken.deleteOne({
+            user: user._id,
+            tokenHash
+          });
+        }
         console.error('Password reset email delivery failed:', error.message);
       }
     }
