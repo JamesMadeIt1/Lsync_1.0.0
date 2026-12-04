@@ -35,7 +35,7 @@ const updateProfile = async (req,res) => {
 
   const updated = await User.findByIdAndUpdate(req.user,
     updates,
-    { new:true, runValidators:true }
+    { returnDocument: 'after', runValidators:true }
   ).select('-password');
   res.json({ success:true, data:updated });
 };
@@ -57,7 +57,7 @@ const updatePrivacy = async (req,res) => {
   const { isPublic, showStats, showPlatforms } = req.body;
   const user = await User.findByIdAndUpdate(req.user, 
     { isPublic, showStats, showPlatforms },
-    { new:true }
+    { returnDocument: 'after' }
   ).select('-password');
   res.json({ success:true, data:user });
 };

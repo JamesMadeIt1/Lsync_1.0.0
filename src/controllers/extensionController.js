@@ -12,7 +12,7 @@ const linkExtension = async (req, res, next) => {
       { $set: { tokenHash: hashExtensionToken(token) } },
       {
         upsert: true,
-        new: true,
+        returnDocument: 'after',
         runValidators: true
       }
     );

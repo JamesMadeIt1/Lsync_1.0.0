@@ -69,7 +69,7 @@ const recordWatchEvent = async (req, res, next) => {
               }
             },
             {
-              new: true,
+              returnDocument: 'after',
               runValidators: true
             }
           );
@@ -89,7 +89,7 @@ const recordWatchEvent = async (req, res, next) => {
               }
             },
             {
-              new: true,
+              returnDocument: 'after',
               runValidators: true
             }
           );

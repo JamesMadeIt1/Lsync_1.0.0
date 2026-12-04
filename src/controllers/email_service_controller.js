@@ -55,7 +55,7 @@ const forgotPassword = async (req, res, next) => {
           { $set: { tokenHash, expiresAt } },
           {
             upsert: true,
-            new: true,
+            returnDocument: 'after',
             runValidators: true
           }
         );
